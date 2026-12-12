@@ -1,0 +1,82 @@
+body {
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+header {
+    background-color: #c4c4c4;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    width: 100%;
+    height: 100px;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.title-sections {
+    text-align: center;
+}
+
+.games {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.card-games {
+    background-color: #c4c4c4;
+    display: flex;
+    width: 200px;
+    height: 350px;
+    border-radius: 32px;
+    border: 1px solid #000000;
+    align-items: center;
+    flex-direction: column;
+    box-shadow: 0px 4px 1px rgba(0, 0, 0, 5);
+}
+
+.categories {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.card-categories {
+    background-color: #c4c4c4;
+    display: flex;
+    width: 200px;
+    height: 350px;
+    border-radius: 32px;
+    border: 1px solid #000000;
+    align-items: center;
+    flex-direction: column;
+    box-shadow: 0px 4px 1px rgba(0, 0, 0, 5);
+}
+
+.promotions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.card-promotions {
+    background-color: #c4c4c4;
+    display: flex;
+    width: 200px;
+    height: 350px;
+    border-radius: 32px;
+    border: 1px solid #000000;
+    align-items: center;
+    flex-direction: column;
+    box-shadow: 0px 4px 1px rgba(0, 0, 0, 5);
+}
