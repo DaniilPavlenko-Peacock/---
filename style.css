@@ -1,22 +1,34 @@
 body {
     background-color: #f0f0f0;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    justify-content: flex-start;
     align-items: center;
+    margin: 0;
 }
 
 header {
     background-color: #c4c4c4;
     display: flex;
-    justify-content: flex-start;
-    align-items: flex-start;
+    justify-content: center;
+    align-items: center;
     width: 100%;
     height: 100px;
 }
 
+main {
+    width: 100%;
+}
+
+.site-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
 .container {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
 }
 
@@ -28,6 +40,7 @@ header {
     display: flex;
     justify-content: center;
     align-items: center;
+    flex-wrap: wrap;
     gap: 20px;
 }
 
@@ -41,6 +54,37 @@ header {
     align-items: center;
     flex-direction: column;
     box-shadow: 0px 4px 1px rgba(0, 0, 0, 5);
+}
+
+.card-games img,
+.card-promotions img {
+    width: 160px;
+    height: 150px;
+    object-fit: contain;
+}
+
+.game-details {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.game-description {
+    display: none;
+}
+
+.btn-games {
+    background-color: #227d06;
+    display: flex;
+    width: 140px;
+    height: 60px;
+    border-radius: 30px;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    border: none;
+    transition: 0.5s;
+    font-size: 20px;
 }
 
 .categories {
@@ -62,10 +106,25 @@ header {
     box-shadow: 0px 4px 1px rgba(0, 0, 0, 5);
 }
 
+.btn-categories {
+    background-color: #0c079e;
+    display: flex;
+    width: 140px;
+    height: 60px;
+    border-radius: 30px;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    border: none;
+    transition: 0.5s;
+    font-size: 20px;
+}
+
 .promotions {
     display: flex;
     justify-content: center;
     align-items: center;
+    flex-wrap: wrap;
     gap: 20px;
 }
 
@@ -79,4 +138,94 @@ header {
     align-items: center;
     flex-direction: column;
     box-shadow: 0px 4px 1px rgba(0, 0, 0, 5);
+}
+
+@media (min-width: 768px) {
+    .games,
+    .promotions {
+        flex-direction: column;
+    }
+
+    .card-games,
+    .card-promotions {
+        display: grid;
+        grid-template-columns: minmax(160px, 220px) minmax(0, 1fr);
+        grid-template-areas:
+            "image title"
+            "image details";
+        column-gap: 24px;
+        row-gap: 12px;
+        align-items: center;
+        width: calc(100% - 32px);
+        max-width: 1000px;
+        height: auto;
+        min-height: 220px;
+        box-sizing: border-box;
+        padding: 20px;
+    }
+
+    .card-games h2,
+    .card-promotions h2 {
+        grid-area: title;
+        margin: 0;
+    }
+
+    .card-games img,
+    .card-promotions img {
+        grid-area: image;
+        width: 100%;
+        height: 180px;
+    }
+
+    .game-details {
+        grid-area: details;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .game-description {
+        display: block;
+        margin: 0;
+    }
+
+    .game-price,
+    .discount-percent {
+        margin: 0;
+    }
+
+    .btn-games,
+    .btn-promotions {
+        align-self: flex-start;
+    }
+}
+
+.btn-promotions {
+    background-color: #e99700;
+    display: flex;
+    width: 140px;
+    height: 60px;
+    border-radius: 30px;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    border: none;
+    transition: 0.5s;
+    font-size: 20px;
+}
+
+.btn-categories:hover, .btn-games:hover, .btn-promotions:hover {
+    width: 150px;
+    height: 70px;
+    font-size: 23px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 1);
+    transition: 0.5s;
+}
+
+.btn-categories:active, .btn-games:active, .btn-promotions:active {
+    width: 140px;
+    height: 60px;
+    font-size: 20px;
+    box-shadow: 0px 4px 1px rgba(0, 0, 0, 5);
+    transition: 0.5s;
+    background-color: #000000;
 }
