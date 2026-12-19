@@ -1,9 +1,88 @@
 const gamesSection = document.querySelector(".games");
+const categoriesSection = document.querySelector(".categories");
 const promotionsSection = document.querySelector(".promotions");
+
+const MOBILE_QUERY = window.matchMedia("(max-width: 767px)");
+const swipers = {
+    games: null,
+    categories: null,
+    promotions: null
+};
+
+function setupSwiperContainers() {
+    [gamesSection, categoriesSection, promotionsSection].forEach((section) => {
+        if (!section) return;
+
+        if (!section.parentElement.classList.contains("swiper")) {
+            const container = document.createElement("div");
+            container.className = "swiper";
+            section.parentNode.insertBefore(container, section);
+            container.append(section);
+        }
+
+        section.classList.add("swiper-wrapper");
+
+        section.querySelectorAll(".card-games, .card-categories, .card-promotions").forEach((card) => {
+            card.classList.add("swiper-slide");
+        });
+    });
+}
+
+function initMobileSwipers() {
+    if (typeof Swiper === "undefined") return;
+    setupSwiperContainers();
+
+    if (!swipers.games && gamesSection.querySelector(".card-games")) {
+        swipers.games = new Swiper(gamesSection.parentElement, {
+            slidesPerView: "auto",
+            spaceBetween: 20,
+            centeredSlides: true,
+            loop: true
+        });
+    }
+
+    if (!swipers.categories && categoriesSection.querySelector(".card-categories")) {
+        swipers.categories = new Swiper(categoriesSection.parentElement, {
+            slidesPerView: "auto",
+            spaceBetween: 20,
+            centeredSlides: true,
+            loop: true
+        });
+    }
+
+    if (!swipers.promotions && promotionsSection.querySelector(".card-promotions")) {
+        swipers.promotions = new Swiper(promotionsSection.parentElement, {
+            slidesPerView: "auto",
+            spaceBetween: 20,
+            centeredSlides: true,
+            loop: true
+        });
+    }
+}
+
+function destroyMobileSwipers() {
+    Object.keys(swipers).forEach((key) => {
+        if (swipers[key]) {
+            swipers[key].destroy(true, true);
+            swipers[key] = null;
+        }
+    });
+    setupSwiperContainers();
+}
+
+function syncSwipersWithViewport(event) {
+    if (event.matches) {
+        initMobileSwipers();
+    } else {
+        destroyMobileSwipers();
+    }
+}
 
 function createGameCard(game, isPromotion) {
     const card = document.createElement("div");
-    card.className = isPromotion ? "card-promotions" : "card-games";
+    card.className = isPromotion
+        ? "card-promotions swiper-slide"
+        : "card-games swiper-slide";
 
     const title = document.createElement("h2");
     title.textContent = game.name;
@@ -82,10 +161,9 @@ async function loadGames() {
             const message = document.createElement("p");
             message.textContent = "Сейчас акций нет.";
             promotionsSection.replaceChildren(message);
-            return;
+        } else {
+            promotionsSection.replaceChildren(...promotions.map((game) => createGameCard(game, true)));
         }
-
-        promotionsSection.replaceChildren(...promotions.map((game) => createGameCard(game, true)));
     } catch (error) {
         console.error("Ошибка при загрузке игр:", error);
         [gamesSection, promotionsSection].forEach((section) => {
@@ -95,6 +173,10 @@ async function loadGames() {
             section.replaceChildren(message);
         });
     }
+
+    setupSwiperContainers();
+    syncSwipersWithViewport(MOBILE_QUERY);
 }
 
+MOBILE_QUERY.addEventListener("change", syncSwipersWithViewport);
 loadGames();

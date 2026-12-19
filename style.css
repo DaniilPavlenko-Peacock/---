@@ -141,9 +141,20 @@ main {
 }
 
 @media (min-width: 768px) {
-    .games,
-    .promotions {
+    .games.swiper-wrapper,
+    .promotions.swiper-wrapper {
         flex-direction: column;
+        transform: none !important;
+    }
+
+    .categories.swiper-wrapper {
+        transform: none !important;
+    }
+
+    .swiper-slide.card-games,
+    .swiper-slide.card-promotions,
+    .swiper-slide.card-categories {
+        width: auto;
     }
 
     .card-games,
@@ -196,6 +207,24 @@ main {
     .btn-games,
     .btn-promotions {
         align-self: flex-start;
+    }
+}
+
+@media (max-width: 767px) {
+    .games,
+    .categories,
+    .promotions {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        box-sizing: border-box;
+    }
+
+    .card-games,
+    .card-categories,
+    .card-promotions {
+        flex-shrink: 0;
+        width: 85%;
+        height: auto;
     }
 }
 
