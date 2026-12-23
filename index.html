@@ -3,50 +3,97 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Document</title>
+        <meta name="theme-color" content="#171a21">
+        <title>GameHub - магазин игр</title>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
         <link rel="stylesheet" href="style.css">
         <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+        <script src="cart.js" defer></script>
+        <script src="account.js" defer></script>
         <script src="script.js" defer></script>
     </head>
     <body>
         <header>
-            <h1>Мой сайт</h1>
+            <nav class="navbar" aria-label="Основная навигация">
+                <a class="navbar-brand" href="#" aria-label="GameHub, на главную">
+                    <span class="brand-mark" aria-hidden="true">G</span>
+                    <span>GameHub</span>
+                </a>
+                <div class="nav-links">
+                    <a class="nav-link" href="#games">Игры</a>
+                    <a class="nav-link" href="categories.html">Категории</a>
+                    <a class="nav-link" href="#promotions">Акции</a>
+                </div>
+                <a class="nav-link account-link" href="account.html">Аккаунт</a>
+                <a class="cart-button" href="bill.html" aria-label="Корзина, товаров: 0">
+                    Корзина <span class="cart-count" aria-live="polite">0</span>
+                </a>
+            </nav>
         </header>
         <main>
             <div class="site-info">
-                <div class="container">
-                    <h1>Название сайта</h1>
-                    <p>Описание сайта</p>
+                <div class="hero-content">
+                    <p class="eyebrow">Подбираем лучшие игры</p>
+                    <h1>Твой следующий любимый мир</h1>
+                    <p>Выбирай игры разных жанров и не пропускай выгодные предложения.</p>
+                    <a class="hero-button" href="#games">Смотреть каталог</a>
                 </div>
-                <img src="" alt="лого сайта">
+                <div class="hero-art" aria-hidden="true">
+                    <span class="hero-game hero-game-one"></span>
+                    <span class="hero-game hero-game-two"></span>
+                    <span class="hero-game hero-game-three"></span>
+                </div>
             </div>
-            <h1 class="title-sections">Игры</h1>
+            <h1 class="title-sections" id="games">Игры</h1>
             <section class="games" aria-label="Игры" aria-live="polite">
                 <p>Загрузка игр...</p>
             </section>
-            <h1 class="title-sections">Категории</h1>
+            <h1 class="title-sections" id="categories">Категории</h1>
             <section class="categories" aria-label="Категории">
                 <div class="card-categories">
                     <h2>Кооперативные</h2>
-                    <img src="" alt="лого категории">
+                    <div class="category-icon" aria-hidden="true">◎</div>
                     <p>Пример: Among Us</p>
-                    <button class="btn-categories">Перейти к категории</button>
+                    <button class="btn-categories" type="button" data-category="cooperative">Перейти к категории</button>
                 </div>
                 <div class="card-categories">
                     <h2>Военная тематика</h2>
-                    <img src="" alt="лого категории">
+                    <div class="category-icon" aria-hidden="true">★</div>
                     <p>Пример: War Thunder</p>
-                    <button class="btn-categories">Перейти к категории</button>
+                    <button class="btn-categories" type="button" data-category="military">Перейти к категории</button>
                 </div>
                 <div class="card-categories">
                     <h2>Конструктор</h2>
-                    <img src="" alt="лого категории">
+                    <div class="category-icon" aria-hidden="true">⚙</div>
                     <p>Пример: Sprocket</p>
-                    <button class="btn-categories">Перейти к категории</button>
+                    <button class="btn-categories" type="button" data-category="constructor">Перейти к категории</button>
+                </div>
+                <div class="card-categories">
+                    <h2>RPG</h2>
+                    <div class="category-icon" aria-hidden="true">✦</div>
+                    <p>Пример: Cyberpunk 2077</p>
+                    <button class="btn-categories" type="button" data-category="rpg">Перейти к категории</button>
+                </div>
+                <div class="card-categories">
+                    <h2>Экшен</h2>
+                    <div class="category-icon" aria-hidden="true">⚔</div>
+                    <p>Пример: Elden Ring</p>
+                    <button class="btn-categories" type="button" data-category="action">Перейти к категории</button>
+                </div>
+                <div class="card-categories">
+                    <h2>Симулятор</h2>
+                    <div class="category-icon" aria-hidden="true">☰</div>
+                    <p>Пример: Stardew Valley</p>
+                    <button class="btn-categories" type="button" data-category="simulation">Перейти к категории</button>
+                </div>
+                <div class="card-categories">
+                    <h2>Шутер</h2>
+                    <div class="category-icon" aria-hidden="true">🔫</div>
+                    <p>Пример: Counter-Strike 2</p>
+                    <button class="btn-categories" type="button" data-category="shooter">Перейти к категории</button>
                 </div>
             </section>
-            <h1 class="title-sections">Акции</h1>
+            <h1 class="title-sections" id="promotions">Акции</h1>
             <section class="promotions" aria-label="Акции" aria-live="polite">
                 <p>Загрузка акций...</p>
             </section>

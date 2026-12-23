@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#171a21">
+        <title>Корзина - GameHub</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="bill.css">
+        <script src="cart.js" defer></script>
+        <script src="account.js" defer></script>
+        <script src="bill.js" defer></script>
+    </head>
+    <body>
+        <header>
+            <nav class="navbar" aria-label="Основная навигация">
+                <a class="navbar-brand" href="index.html" aria-label="GameHub, на главную">
+                    <span class="brand-mark" aria-hidden="true">G</span>
+                    <span>GameHub</span>
+                </a>
+                <div class="nav-links">
+                    <a class="nav-link" href="index.html#games">Игры</a>
+                    <a class="nav-link" href="categories.html">Категории</a>
+                    <a class="nav-link" href="index.html#promotions">Акции</a>
+                </div>
+                <a class="nav-link account-link" href="account.html">Аккаунт</a>
+                <a class="cart-button" href="bill.html" aria-label="Корзина, товаров: 0">
+                    Корзина <span class="cart-count" aria-live="polite">0</span>
+                </a>
+            </nav>
+        </header>
+        <main>
+            <h1 class="title-sections">Корзина</h1>
+            <section class="cart-section" aria-label="Корзина">
+                <p>Загрузка корзины...</p>
+            </section>
+        </main>
+    </body>
+</html>
