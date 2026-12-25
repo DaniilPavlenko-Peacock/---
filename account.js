@@ -2,6 +2,7 @@
     const PROFILES_KEY = "gamehub-profiles";
     const ACTIVE_PROFILE_KEY = "gamehub-active-profile";
     const CART_STORAGE_KEY = "gamehub-cart";
+    const WISHLIST_STORAGE_KEY = "gamehub-wishlist";
     const accountLinks = document.querySelectorAll(".account-link");
 
     function getProfiles() {
@@ -66,11 +67,16 @@
             };
             const isGuest = !localStorage.getItem(ACTIVE_PROFILE_KEY);
             const currentCart = isGuest ? window.GameCart.getItems() : {};
+            const currentWishlist = isGuest ? window.GameWishlist.getItems() : [];
 
             localStorage.setItem(PROFILES_KEY, JSON.stringify([...profiles, profile]));
             localStorage.setItem(`${CART_STORAGE_KEY}:${profile.id}`, JSON.stringify(currentCart));
+            localStorage.setItem(`${WISHLIST_STORAGE_KEY}:${profile.id}`, JSON.stringify(currentWishlist));
             localStorage.setItem(ACTIVE_PROFILE_KEY, profile.id);
-            if (isGuest) localStorage.removeItem(CART_STORAGE_KEY);
+            if (isGuest) {
+                localStorage.removeItem(CART_STORAGE_KEY);
+                localStorage.removeItem(WISHLIST_STORAGE_KEY);
+            }
             notifyProfileChange();
             return { ...profile, importedGuestCart: isGuest };
         },
@@ -93,6 +99,7 @@
                 JSON.stringify(profiles.filter((profile) => profile.id !== id))
             );
             localStorage.removeItem(`${CART_STORAGE_KEY}:${id}`);
+            localStorage.removeItem(`${WISHLIST_STORAGE_KEY}:${id}`);
             if (localStorage.getItem(ACTIVE_PROFILE_KEY) === id) {
                 localStorage.removeItem(ACTIVE_PROFILE_KEY);
             }

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#171a21">
+        <title>Список желаемого - GameHub</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="wishlist.css">
+        <script src="cart.js" defer></script>
+        <script src="wishlist.js" defer></script>
+        <script src="account.js" defer></script>
+        <script src="wishlist-page.js" defer></script>
+    </head>
+    <body>
+        <header>
+            <nav class="navbar" aria-label="Основная навигация">
+                <a class="navbar-brand" href="index.html" aria-label="GameHub, на главную">
+                    <span class="brand-mark" aria-hidden="true">G</span>
+                    <span>GameHub</span>
+                </a>
+                <div class="nav-links">
+                    <a class="nav-link" href="index.html#games">Игры</a>
+                    <a class="nav-link" href="categories.html">Категории</a>
+                    <a class="nav-link" href="index.html#promotions">Акции</a>
+                </div>
+                <a class="nav-link account-link" href="account.html">Аккаунт</a>
+                <a class="nav-link wishlist-link" href="wishlist.html" aria-current="page">♥ <span class="wishlist-count">0</span></a>
+                <a class="cart-button" href="bill.html" aria-label="Корзина, товаров: 0">
+                    Корзина <span class="cart-count" aria-live="polite">0</span>
+                </a>
+            </nav>
+        </header>
+        <main>
+            <section class="wishlist-heading">
+                <p class="eyebrow">Сохраняй игры на потом</p>
+                <h1 class="title-sections">Список желаемого</h1>
+                <p>Список хранится в этом браузере и отдельно для каждого профиля GameHub.</p>
+            </section>
+            <section class="wishlist-section" aria-label="Список желаемого" aria-live="polite">
+                <p>Загрузка списка...</p>
+            </section>
+        </main>
+    </body>
+</html>

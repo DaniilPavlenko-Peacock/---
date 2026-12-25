@@ -92,15 +92,29 @@ async function loadGameCard() {
             }
         });
 
+        const wishlistButton = document.createElement("button");
+        wishlistButton.type = "button";
+        wishlistButton.className = "btn-wishlist";
+        wishlistButton.dataset.wishlistGameId = String(game.steam_appid);
+        wishlistButton.addEventListener("click", () => {
+            try {
+                window.GameWishlist.toggle(game.steam_appid);
+            } catch (error) {
+                console.error("Не удалось обновить список желаемого:", error);
+                wishlistButton.textContent = "Не удалось сохранить";
+            }
+        });
+
         const backLink = document.createElement("a");
         backLink.className = "game-card-back";
         backLink.href = "index.html#games";
         backLink.textContent = "Назад к каталогу";
 
-        actions.append(buyButton, backLink);
+        actions.append(buyButton, wishlistButton, backLink);
         info.append(title, description, meta, price, actions);
         card.append(image, info);
         section.replaceChildren(card);
+        window.GameWishlist.refresh();
     } catch (error) {
         console.error("Ошибка при загрузке карточки игры:", error);
         section.innerHTML = '<p class="game-card-error" role="alert">Не удалось загрузить данные игры.</p>';

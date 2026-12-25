@@ -128,6 +128,36 @@ header {
     color: #ffffff;
 }
 
+.wishlist-link {
+    flex-shrink: 0;
+    color: #ff9ca8;
+    font-weight: 800;
+}
+
+.btn-wishlist {
+    min-height: 42px;
+    margin-top: 4px;
+    padding: 9px 13px;
+    border: 1px solid #e6b9c0;
+    border-radius: 10px;
+    background: #fff7f8;
+    color: #a63d50;
+    cursor: pointer;
+    font-weight: 800;
+    transition: background 180ms ease, transform 180ms ease;
+}
+
+.btn-wishlist:hover {
+    transform: translateY(-1px);
+    background: #ffe9ed;
+}
+
+.btn-wishlist.is-wishlisted {
+    border-color: #e2a2ad;
+    background: #ffe4e9;
+    color: #922b40;
+}
+
 main {
     width: 100%;
 }
@@ -436,16 +466,17 @@ footer {
     .navbar {
         width: calc(100% - 24px);
         height: 64px;
-        gap: 8px;
+        gap: 4px;
     }
 
     .navbar-brand {
-        font-size: 18px;
+        gap: 6px;
+        font-size: 16px;
     }
 
     .brand-mark {
-        width: 34px;
-        height: 34px;
+        width: 30px;
+        height: 30px;
     }
 
     .nav-links {
@@ -453,13 +484,27 @@ footer {
     }
 
     .account-link {
-        max-width: 62px;
+        max-width: 48px;
         margin-left: auto;
-        padding: 8px;
+        padding: 4px;
+        font-size: 13px;
+    }
+
+    .wishlist-link {
+        padding: 4px;
+        font-size: 14px;
     }
 
     .cart-button {
-        padding-left: 10px;
+        min-height: 38px;
+        padding: 6px;
+        gap: 5px;
+        font-size: 14px;
+    }
+
+    .cart-count {
+        min-width: 24px;
+        height: 24px;
     }
 
     .site-info {
@@ -550,6 +595,16 @@ footer {
     .swiper-wrapper {
         display: flex;
         align-items: stretch;
+    }
+}
+
+@media (max-width: 360px) {
+    .navbar-brand > span:not(.brand-mark) {
+        display: none;
+    }
+
+    .account-link {
+        max-width: 44px;
     }
 }
 

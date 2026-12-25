@@ -186,7 +186,20 @@ function createGameCard(game, isPromotion) {
             window.location.href = `gamecard.html?id=${encodeURIComponent(game.steam_appid)}`;
         });
     }
-    details.append(button);
+
+    const wishlistButton = document.createElement("button");
+    wishlistButton.type = "button";
+    wishlistButton.className = "btn-wishlist";
+    wishlistButton.dataset.wishlistGameId = String(game.steam_appid);
+    wishlistButton.addEventListener("click", () => {
+        try {
+            window.GameWishlist.toggle(game.steam_appid);
+        } catch (error) {
+            console.error("Не удалось обновить список желаемого:", error);
+            wishlistButton.textContent = "Не удалось сохранить";
+        }
+    });
+    details.append(button, wishlistButton);
 
     card.append(title, image, details);
     return card;
@@ -214,6 +227,7 @@ async function loadGames() {
         }
 
         gamesSection.replaceChildren(...games.map((game) => createGameCard(game, false)));
+        window.GameWishlist.refresh();
 
         const promotions = games.filter((game) => game.discount_percent > 0);
         if (promotions.length === 0) {
@@ -223,6 +237,7 @@ async function loadGames() {
         } else {
             promotionsSection.replaceChildren(...promotions.map((game) => createGameCard(game, true)));
         }
+        window.GameWishlist.refresh();
     } catch (error) {
         console.error("Ошибка при загрузке игр:", error);
         [gamesSection, promotionsSection].forEach((section) => {

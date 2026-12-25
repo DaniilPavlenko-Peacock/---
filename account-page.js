@@ -63,7 +63,7 @@
         try {
             const profile = window.GameAccount.create(nameInput.value);
             status.textContent = profile.importedGuestCart
-                ? `Профиль «${profile.name}» создан. Гостевая корзина сохранена в нём.`
+                ? `Профиль «${profile.name}» создан. Гостевая корзина и список желаемого сохранены в нём.`
                 : `Профиль «${profile.name}» создан с отдельной пустой корзиной.`;
             form.reset();
             renderProfiles();

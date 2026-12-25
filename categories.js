@@ -150,7 +150,20 @@ function createCategoryGameCard(game) {
         }
     });
 
-    info.append(title, description, price, details, addToCart);
+    const addToWishlist = document.createElement("button");
+    addToWishlist.type = "button";
+    addToWishlist.className = "btn-wishlist";
+    addToWishlist.dataset.wishlistGameId = String(game.steam_appid);
+    addToWishlist.addEventListener("click", () => {
+        try {
+            window.GameWishlist.toggle(game.steam_appid);
+        } catch (error) {
+            console.error("Не удалось обновить список желаемого:", error);
+            addToWishlist.textContent = "Не удалось сохранить";
+        }
+    });
+
+    info.append(title, description, price, details, addToCart, addToWishlist);
     card.append(image, info);
     return card;
 }
@@ -193,6 +206,7 @@ async function loadCategories() {
             cards.push(empty);
         }
         categoryList.replaceChildren(backLink, ...cards);
+        window.GameWishlist.refresh();
         document.title = `${category.title} - GameHub`;
     } catch (error) {
         console.error("Ошибка при загрузке категорий:", error);
